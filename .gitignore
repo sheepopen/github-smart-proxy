@@ -1,0 +1,31 @@
+# Runtime state, logs, and browser profiles must never be committed.
+node_modules/
+*.log
+*.log.*
+.state/
+GitHubSmartProxy/
+GitHubFastLogin/
+edge-profile/
+**/edge-profile/
+*.tmp
+*.bak
+*.backup
+*.backup.txt
+registry-backup.json
+hosts.backup.txt
+*.lnk
+
+# Environment and local secrets.
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+
+# Editors and operating systems.
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

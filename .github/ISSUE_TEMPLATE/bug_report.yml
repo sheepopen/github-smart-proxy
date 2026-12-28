@@ -1,0 +1,73 @@
+name: Bug report
+description: Report a reproducible problem with sanitized diagnostics.
+title: "[Bug]: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Remove usernames, tokens, cookies, browser profiles, and any private data before submitting.
+        For security vulnerabilities, use private vulnerability reporting instead of a public issue.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened?
+      description: What did you expect, and what happened instead?
+      placeholder: Include the GitHub page or domain involved. Do not include query strings containing tokens.
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Mode
+      options:
+        - Daily PAC proxy (install-smart-proxy.ps1)
+        - Dedicated Edge shortcut (New-GitHubFastLogin.ps1)
+        - Manual node src/smart-proxy.js
+        - Other / not sure
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
+      placeholder: e.g. Windows 11 24H2
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and version
+      placeholder: e.g. Microsoft Edge 159
+    validations:
+      required: true
+  - type: input
+    id: node
+    attributes:
+      label: Node.js version
+      placeholder: Output of node --version
+    validations:
+      required: true
+  - type: textarea
+    id: status
+    attributes:
+      label: Sanitized status or log excerpt
+      description: Output of curl.exe --noproxy '*' -sS http://127.0.0.1:17890/status, or relevant timestamps only.
+      render: json
+    validations:
+      required: false
+  - type: textarea
+    id: steps
+    attributes:
+      label: Reproduction steps
+      placeholder: Steps to reproduce the issue.
+    validations:
+      required: false
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy check
+      options:
+        - label: I removed tokens, cookies, browser profiles, usernames, and private data from this report.
+          required: true

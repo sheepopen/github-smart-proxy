@@ -1,0 +1,29 @@
+{
+  "name": "github-smart-proxy",
+  "version": "0.1.0",
+  "description": "Per-user Windows PAC and loopback proxy that selects reachable GitHub IPs with live HTTPS checks and automatic failover.",
+  "license": "MIT",
+  "author": "github-smart-proxy contributors",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sheepopen/github-smart-proxy.git"
+  },
+  "bugs": {
+    "url": "https://github.com/sheepopen/github-smart-proxy/issues"
+  },
+  "homepage": "https://github.com/sheepopen/github-smart-proxy#readme",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test tests/lib.test.js",
+    "check": "node --check src/lib.js && node --check src/smart-proxy.js && node --test tests/*.test.js"
+  },
+  "keywords": [
+    "github",
+    "windows",
+    "pac",
+    "proxy",
+    "connectivity"
+  ]
+}
